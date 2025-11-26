@@ -15,27 +15,25 @@ import {
 } from "@mui/material";
 import { toast } from "react-toastify";
 
-// seo promosion
-
-//15 templ
-// titi jkhjjl jlj llkj {{country}}
-
-//додати поле мова і поле специфікація сфери
-
 //  https://www.ad-agents.com/
-
-interface Igap {
+export interface Igap {
   id: number;
   label: string;
   value: string;
 }
 
-interface Icountry {
+interface Icity {
+  name_local: string;
+  name_en: string;
+}
+
+export interface Icountry {
   id: string;
   country: string;
-  cities: string[];
+  country_en: string;
+  cities: Icity[];
 }
-interface Ilanguage {
+export interface Ilanguage {
   id: string;
   name: string;
 }
@@ -51,6 +49,7 @@ export default function Home() {
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
   const [domain, setDomain] = useState("");
   const [serviceSector, setServiceSector] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -64,13 +63,38 @@ export default function Home() {
     fetchData();
   }, []);
 
-  const handleCreate = () => {
+  const handleCreate = async () => {
+    setIsSaving(true);
     const selectedCountriesData = countries.filter((c) =>
       selectedCountries.includes(c.id)
     );
     const selectedGapsData = gaps.filter((g) => selectedGaps.includes(g.id));
 
+    const selectedLanguageData = languages.filter((l) =>
+      selectedLanguages.includes(l.id)
+    );
+
+    const payload = {
+      language: selectedLanguageData,
+      gap: selectedGapsData,
+      countries: selectedCountriesData,
+      domain,
+      serviceSector,
+      countTemplates,
+    };
+
+    const res = await fetch("/api/visibility-booster", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await res.json();
+
+    console.log("d", data);
+
     toast.success("JSON created successfully and copied to clipboard.");
+    setIsSaving(false);
   };
 
   const handleGapsChange = (e: SelectChangeEvent<unknown>) => {
@@ -91,9 +115,12 @@ export default function Home() {
         selectedCountries.includes(c.id)
       );
 
-      return selectedCountriesData.reduce((acc, current, index, arr) => {
+      const n = selectedCountriesData.reduce((acc, current) => {
         return acc + countTemplates * current.cities.length;
       }, 0);
+
+      // calculating and templates with country name
+      return n + countries.length - 1;
     }
   }, [countTemplates, countries, selectedCountries]);
 
@@ -213,6 +240,7 @@ export default function Home() {
       </Typography>
 
       <Button
+        disabled={isSaving}
         variant="contained"
         color="primary"
         onClick={handleCreate}

@@ -1,0 +1,18 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Template {
+  id              Int      @id @default(autoincrement())
+  title           String
+  description     String
+  metaTitle       String
+  metaDescription String
+  slug            String   @unique
+  publicationDate String
+}
