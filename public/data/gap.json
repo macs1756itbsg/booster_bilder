@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "label": "4 Hours",
+    "value": "4h"
+  },
+  {
+    "id": 2,
+    "label": "8 Hours",
+    "value": "8h"
+  },
+  {
+    "id": 3,
+    "label": "12 Hours",
+    "value": "12h"
+  },
+  {
+    "id": 4,
+    "label": "1 Day",
+    "value": "1d"
+  },
+  {
+    "id": 5,
+    "label": "2 Days",
+    "value": "2d"
+  },
+  {
+    "id": 6,
+    "label": "4 Days",
+    "value": "4d"
+  },
+  {
+    "id": 7,
+    "label": "1 Week",
+    "value": "7d"
+  }
+]

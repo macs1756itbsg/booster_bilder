@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "English" },
+  { "id": 2, "name": "Hindi" },
+  { "id": 3, "name": "Spanish" },
+  { "id": 4, "name": "French" },
+  { "id": 5, "name": "Arabic" },
+  { "id": 6, "name": "Bengali" },
+  { "id": 7, "name": "Russian" },
+  { "id": 8, "name": "Portuguese" },
+  { "id": 9, "name": "Urdu" },
+  { "id": 10, "name": "Indonesian" },
+  { "id": 11, "name": "German" },
+  { "id": 12, "name": "Ukrainian" }
+]

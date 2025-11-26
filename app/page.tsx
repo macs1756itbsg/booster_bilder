@@ -1,65 +1,226 @@
-import Image from "next/image";
+"use client"; // для Next.js 13 app directory
+import { useEffect, useMemo, useState } from "react";
+import {
+  TextField,
+  Button,
+  Typography,
+  MenuItem,
+  Select,
+  FormControl,
+  InputLabel,
+  OutlinedInput,
+  Checkbox,
+  ListItemText,
+  SelectChangeEvent,
+} from "@mui/material";
+import { toast } from "react-toastify";
+
+// seo promosion
+
+//15 templ
+// titi jkhjjl jlj llkj {{country}}
+
+//додати поле мова і поле специфікація сфери
+
+//  https://www.ad-agents.com/
+
+interface Igap {
+  id: number;
+  label: string;
+  value: string;
+}
+
+interface Icountry {
+  id: string;
+  country: string;
+  cities: string[];
+}
+interface Ilanguage {
+  id: string;
+  name: string;
+}
 
 export default function Home() {
+  const [countries, setCountries] = useState<Icountry[]>([]);
+  const [languages, setLanguages] = useState<Ilanguage[]>([]);
+  const [gaps, setGaps] = useState<Igap[]>([]);
+  const [countTemplates, setCountTemplates] = useState<number>(1);
+
+  const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
+  const [selectedGaps, setSelectedGaps] = useState<number[]>([]);
+  const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
+  const [domain, setDomain] = useState("");
+  const [serviceSector, setServiceSector] = useState("");
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const countriesRes = await fetch("/data/countries.json");
+      const gapRes = await fetch("/data/gap.json");
+      const languages = await fetch("/data/languages.json");
+      setCountries(await countriesRes.json());
+      setGaps(await gapRes.json());
+      setLanguages(await languages.json());
+    };
+    fetchData();
+  }, []);
+
+  const handleCreate = () => {
+    const selectedCountriesData = countries.filter((c) =>
+      selectedCountries.includes(c.id)
+    );
+    const selectedGapsData = gaps.filter((g) => selectedGaps.includes(g.id));
+
+    toast.success("JSON created successfully and copied to clipboard.");
+  };
+
+  const handleGapsChange = (e: SelectChangeEvent<unknown>) => {
+    setSelectedGaps([Number(e.target.value)]);
+  };
+
+  const handleLanguageChange = (e: SelectChangeEvent<unknown>) => {
+    setSelectedLanguages([e.target.value as string]);
+  };
+
+  const handleCountriesChange = (e: SelectChangeEvent<string[]>) => {
+    setSelectedCountries(e.target.value as string[]);
+  };
+
+  const countReceivedElements = useMemo(() => {
+    if (countTemplates > 0 && countries.length > 0) {
+      const selectedCountriesData = countries.filter((c) =>
+        selectedCountries.includes(c.id)
+      );
+
+      return selectedCountriesData.reduce((acc, current, index, arr) => {
+        return acc + countTemplates * current.cities.length;
+      }, 0);
+    }
+  }, [countTemplates, countries, selectedCountries]);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div style={{ padding: "20px", maxWidth: "600px", margin: "0 auto" }}>
+      <Typography variant="h4" gutterBottom sx={{ marginTop: "140px" }}>
+        Visibility Booster
+      </Typography>
+      <Typography variant="body1" gutterBottom>
+        Boost your domain visibility using gaps and target countries.
+      </Typography>
+
+      <TextField
+        placeholder="https://snoika.com/"
+        label="Domain"
+        value={domain}
+        onChange={(e) => setDomain(e.target.value)}
+        fullWidth
+        margin="normal"
+      />
+
+      <TextField
+        placeholder="AI Visibility"
+        label="Service Sector"
+        value={serviceSector}
+        onChange={(e) => setServiceSector(e.target.value)}
+        fullWidth
+        margin="normal"
+      />
+
+      <TextField
+        placeholder="13"
+        label="Count of templates"
+        value={countTemplates}
+        onChange={(e) => setCountTemplates(Number(e.target.value))}
+        fullWidth
+        margin="normal"
+        type="number"
+        inputProps={{ min: 0, step: 1 }}
+      />
+
+      {/* lang */}
+      <FormControl fullWidth margin="normal">
+        <InputLabel>Output language</InputLabel>
+        <Select
+          value={selectedLanguages}
+          onChange={handleLanguageChange}
+          input={<OutlinedInput label="Output language" />}
+          renderValue={(selected) =>
+            languages
+              .filter((l) => selected.includes(l.id))
+              .map((l) => l.name)
+              .join(", ")
+          }
+        >
+          {languages.map((language) => (
+            <MenuItem key={language.id} value={language.id}>
+              <Checkbox checked={selectedLanguages.includes(language.id)} />
+              <ListItemText primary={language.name} />
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+      {/* lang */}
+
+      {/* gap */}
+      <FormControl fullWidth margin="normal">
+        <InputLabel>Gap</InputLabel>
+        <Select
+          value={selectedGaps}
+          onChange={handleGapsChange}
+          input={<OutlinedInput label="Gap" />}
+          renderValue={(selected) =>
+            gaps
+              .filter((g) => selected.includes(g.id))
+              .map((g) => g.label)
+              .join(", ")
+          }
+        >
+          {gaps.map((gap) => (
+            <MenuItem key={gap.id} value={gap.id}>
+              <Checkbox checked={selectedGaps.includes(gap.id)} />
+              <ListItemText primary={gap.label} />
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+      {/* gap */}
+
+      {/* Countries */}
+      <FormControl fullWidth margin="normal">
+        <InputLabel>Countries</InputLabel>
+        <Select
+          multiple
+          value={selectedCountries}
+          onChange={handleCountriesChange}
+          input={<OutlinedInput label="Countries" />}
+          renderValue={(selected) =>
+            countries
+              .filter((c) => selected.includes(c.id))
+              .map((c) => c.country)
+              .join(", ")
+          }
+        >
+          {countries.map((country) => (
+            <MenuItem key={country.id} value={country.id}>
+              <Checkbox checked={selectedCountries.includes(country.id)} />
+              <ListItemText primary={country.country} />
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+      {/* Countries */}
+
+      <Typography variant="body1" gutterBottom sx={{ marginTop: "24px" }}>
+        You will receive {countReceivedElements ?? 0} items.
+      </Typography>
+
+      <Button
+        variant="contained"
+        color="primary"
+        onClick={handleCreate}
+        fullWidth
+        sx={{ mt: 2 }}
+      >
+        Create JSON
+      </Button>
     </div>
   );
 }

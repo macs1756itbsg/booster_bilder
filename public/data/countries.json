@@ -1,0 +1,57 @@
+[
+  {
+    "id": "1c",
+    "country": "Poland",
+    "cities": [
+      "Warszawa",
+      "Kraków",
+      "Łódź",
+      "Wrocław",
+      "Poznań",
+      "Gdańsk",
+      "Szczecin",
+      "Bydgoszcz",
+      "Lublin",
+      "Białystok",
+      "Katowice",
+      "Gdynia",
+      "Częstochowa",
+      "Radom",
+      "Toruń",
+      "Sosnowiec",
+      "Kielce",
+      "Rzeszów"
+    ]
+  },
+  {
+    "id": "2c",
+    "country": "Germany",
+    "cities": [
+      "Berlin",
+      "Hamburg",
+      "München",
+      "Köln",
+      "Frankfurt am Main",
+      "Stuttgart",
+      "Düsseldorf",
+      "Dortmund",
+      "Essen",
+      "Leipzig",
+      "Bremen",
+      "Dresden",
+      "Hannover",
+      "Nürnberg",
+      "Duisburg",
+      "Bochum",
+      "Wuppertal",
+      "Bielefeld",
+      "Bonn",
+      "Münster",
+      "Karlsruhe",
+      "Mannheim",
+      "Augsburg",
+      "Wiesbaden",
+      "Gelsenkirchen"
+    ]
+  }
+]
