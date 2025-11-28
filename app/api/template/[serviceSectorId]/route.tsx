@@ -5,7 +5,7 @@ const prisma = new PrismaClient();
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { serviceSectorId: string } }
+  { params }: { params: Promise<{ serviceSectorId: string }> }
 ) {
   const { serviceSectorId } = await params;
 
