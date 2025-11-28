@@ -19,7 +19,7 @@ Each template must be returned strictly in the following JSON array format:
 }]
 
 Requirements:
-- Base the writing style, structure, benefits, and terminology on this domain specificity: {{specificity}} (examples: marketing, AI promotion, SEO promotion).
+- Ensure that each template reflects its specific domain, including writing style, structure, benefits, and terminology: {{specificity}}.
 - Tailor all texts to match the thematic and linguistic characteristics of the provided domain: {{domain}}.
 - The slug must be SEO-friendly, lowercase, hyphen-separated, and must include the city placeholder (-{{city}}).
 - metaTitle must be around **65 characters**.
