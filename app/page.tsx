@@ -51,6 +51,7 @@ export default function Home() {
   const [domain, setDomain] = useState("");
   const [serviceSector, setServiceSector] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  const [result, setResult] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -78,8 +79,6 @@ export default function Home() {
     };
     fetchData();
   }, []);
-
-  console.log(selectedLanguages);
 
   const handleCreate = async () => {
     setIsSaving(true);
@@ -110,14 +109,9 @@ export default function Home() {
 
       const data = await res.json();
 
-      try {
-        await navigator.clipboard.writeText(JSON.stringify(data.data, null, 2));
-      } catch (error) {
-        toast.error(`Clipboard error: ${JSON.stringify(error)}`);
-      }
+      setResult(data.data);
 
       setIsSaving(false);
-      toast.success("JSON created successfully and copied to clipboard.");
     } catch (error) {
       toast.error(JSON.stringify(error));
     }
@@ -270,9 +264,40 @@ export default function Home() {
         </FormControl>
         {/* Countries */}
 
-        <Typography variant="body1" gutterBottom sx={{ marginTop: "24px" }}>
+        <Typography
+          variant="body1"
+          gutterBottom
+          sx={{ marginTop: "24px", marginBottom: "24px" }}
+        >
           You will receive {countReceivedElements ?? 0} items.
         </Typography>
+
+        <Button
+          disabled={!result}
+          variant="contained"
+          color="primary"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(
+                JSON.stringify(result, null, 2)
+              );
+              toast.success(
+                "JSON created successfully and copied to clipboard."
+              );
+              setResult(null);
+            } catch (err) {
+              toast.error("Failed to copy JSON");
+              console.error(err);
+            }
+          }}
+          sx={{
+            padding: "8px 16px",
+            fontSize: "14px",
+            textTransform: "none",
+          }}
+        >
+          Copy JSON
+        </Button>
 
         <Link href="domains" className="text-blue-500" target="_blank">
           <Typography variant="body1" gutterBottom sx={{ marginTop: "24px" }}>
