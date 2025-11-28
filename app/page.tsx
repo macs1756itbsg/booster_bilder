@@ -110,12 +110,10 @@ export default function Home() {
 
       const data = await res.json();
 
-      navigator.clipboard
-        .writeText(JSON.stringify(data.data, null, 2))
-        .then(() => {
-          setIsSaving(false);
-          toast.success("JSON created successfully and copied to clipboard.");
-        });
+      await navigator.clipboard.writeText(JSON.stringify(data.data, null, 2));
+
+      setIsSaving(false);
+      toast.success("JSON created successfully and copied to clipboard.");
     } catch (error) {
       toast.error(JSON.stringify(error));
     }
