@@ -10,3 +10,20 @@ export function getPublicationDates(startDate: Date, gapValue: string) {
   currentDate = new Date(currentDate.getTime() + parseValueToMs(gapValue));
   return currentDate;
 }
+
+export function normalizeDomain(domain: string) {
+  if (!domain) return null;
+
+  if (!domain.startsWith("http")) {
+    domain = "https://" + domain;
+  }
+
+  try {
+    const { hostname } = new URL(domain);
+
+    return hostname.replace(/^www\./, "");
+  } catch (err) {
+    console.error("Invalid domain:", domain);
+    return null;
+  }
+}

@@ -3,6 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getTemplatesByAi } from "./ai";
 import { butchGettingTemplates } from "./batching";
 import { reproductionTemplates } from "./reproduction";
+import { getDomain } from "./database/domains";
+import { getServiceSector } from "./database/serviceSector";
+import { createTemplate } from "./database/template";
 
 export interface Ibody {
   language: Ilanguage[];
@@ -30,7 +33,7 @@ export async function POST(req: NextRequest) {
   try {
     const body: Ibody = await req.json();
 
-    const { countTemplates, countries, gap } = body;
+    const { countTemplates, countries, gap, domain, serviceSector } = body;
 
     let templates: Itemplate[] = [];
 
@@ -46,7 +49,19 @@ export async function POST(req: NextRequest) {
       gap[0].value
     );
 
-    return NextResponse.json({ success: true, data: extendedTemplates });
+    const databaseDomain = await getDomain(domain);
+
+    const serviceSectorDataBase = await getServiceSector(
+      databaseDomain.id,
+      serviceSector
+    );
+
+    const createdTemplates = await createTemplate(
+      extendedTemplates,
+      serviceSectorDataBase.id
+    );
+
+    return NextResponse.json({ success: true, data: createdTemplates });
   } catch (error) {
     return NextResponse.json(
       { success: false, error: (error as Error).message },

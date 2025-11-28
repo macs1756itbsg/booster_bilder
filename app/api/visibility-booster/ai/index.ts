@@ -3,8 +3,6 @@ import { Ibody, Itemplate } from "../route";
 import { HumanMessage } from "@langchain/core/messages";
 
 export const getTemplatesByAi = async (props: Ibody): Promise<Itemplate[]> => {
-  await new Promise((res) => res(""));
-
   const { countTemplates, domain, language, serviceSector } = props;
 
   const prompt = `
@@ -50,7 +48,7 @@ Do NOT include any text outside the resulting JSON.
 
   const model = new ChatOpenAI({
     model: "gpt-4o-mini",
-    temperature: 0.7,
+    temperature: 1,
     apiKey: process.env.OPEN_AI_KEY,
   });
 

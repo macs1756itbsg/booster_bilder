@@ -7,12 +7,40 @@ generator client {
   provider = "prisma-client-js"
 }
 
+
+model Domain {
+  id         Int              @id @default(autoincrement())
+  createdAt  DateTime         @default(now())
+  name       String  
+
+  // Relation: One Domain has many ServiceSector
+  serviceSectors ServiceSector[]
+}
+
+model ServiceSector {
+  id         Int         @id @default(autoincrement())
+  createdAt  DateTime    @default(now())
+  name       String
+
+  // Foreign key
+  domainId   Int
+  domain     Domain      @relation(fields: [domainId], references: [id])
+
+  // Relation: One ServiceSector has many Templates
+  templates  Template[]
+}
+
 model Template {
-  id              Int      @id @default(autoincrement())
+  id              Int         @id @default(autoincrement())
+  createdAt       DateTime    @default(now())
   title           String
   description     String
   metaTitle       String
   metaDescription String
-  slug            String   @unique
-  publicationDate String
+  slug            String       @unique
+  publicationDate DateTime
+
+  // Foreign key
+  serviceSectorId Int
+  serviceSector   ServiceSector @relation(fields: [serviceSectorId], references: [id])
 }
