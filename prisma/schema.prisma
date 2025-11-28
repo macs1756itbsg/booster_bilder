@@ -43,4 +43,6 @@ model Template {
   // Foreign key
   serviceSectorId Int
   serviceSector   ServiceSector @relation(fields: [serviceSectorId], references: [id])
+  language String @default("")
+  location String @default("")
 }

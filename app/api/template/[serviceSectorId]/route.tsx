@@ -11,6 +11,9 @@ export async function GET(
 
   const templates = await prisma.template.findMany({
     where: { serviceSectorId: Number(serviceSectorId) },
+    orderBy: {
+      publicationDate: "asc",
+    },
   });
 
   return NextResponse.json(templates);

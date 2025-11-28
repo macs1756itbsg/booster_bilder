@@ -5,7 +5,8 @@ import { getPublicationDates } from "../utils";
 export const reproductionTemplates = (
   templates: Itemplate[],
   selectedCountries: Icountry[],
-  gap: string
+  gap: string,
+  language: string
 ): IextendedTemplates[] => {
   const newTemplates: IextendedTemplates[] = [];
 
@@ -31,6 +32,8 @@ export const reproductionTemplates = (
           country.country_en.toLowerCase()
         ),
         title: template.title.replace("{{city}}", country.country),
+        location: country.country,
+        language,
       });
       // with country name
 
@@ -54,6 +57,8 @@ export const reproductionTemplates = (
             region.name_en.toLocaleLowerCase()
           ),
           title: template.title.replace("{{city}}", region.name_local),
+          location: region.name_en,
+          language,
         });
       }
       //regions generating end

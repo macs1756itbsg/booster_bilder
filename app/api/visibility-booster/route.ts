@@ -26,6 +26,8 @@ export interface Itemplate {
 
 export interface IextendedTemplates extends Itemplate {
   publicationDate: Date;
+  location: string;
+  language: string;
 }
 
 // POST /api/visibility-booster
@@ -33,7 +35,8 @@ export async function POST(req: NextRequest) {
   try {
     const body: Ibody = await req.json();
 
-    const { countTemplates, countries, gap, domain, serviceSector } = body;
+    const { countTemplates, countries, gap, domain, serviceSector, language } =
+      body;
 
     let templates: Itemplate[] = [];
 
@@ -46,7 +49,8 @@ export async function POST(req: NextRequest) {
     const extendedTemplates = reproductionTemplates(
       templates,
       countries,
-      gap[0].value
+      gap[0].value,
+      language[0].name
     );
 
     const databaseDomain = await getDomain(domain);
