@@ -2,6 +2,24 @@ import { ChatOpenAI } from "@langchain/openai";
 import { Ibody, Itemplate } from "../route";
 import { HumanMessage } from "@langchain/core/messages";
 
+function parseLLMJson(content?: string) {
+  if (!content) return [];
+
+  const cleaned = content
+    .replace(/```json/g, "")
+    .replace(/```/g, "")
+    .trim();
+
+  try {
+    return JSON.parse(cleaned);
+  } catch (eror) {
+    console.error("LLM JSON parse failed");
+    console.error("RAW:", content);
+    console.error("CLEANED:", cleaned);
+    return [];
+  }
+}
+
 export const getTemplatesByAi = async (props: Ibody): Promise<Itemplate[]> => {
   const { countTemplates, domain, language, serviceSector } = props;
 
@@ -54,5 +72,7 @@ Do NOT include any text outside the resulting JSON.
 
   const response = await model.invoke([new HumanMessage(filledPrompt)]);
 
-  return JSON.parse(response?.content as string) ?? [];
+  console.log("resp", response);
+
+  return parseLLMJson(response?.content as string) ?? [];
 };
