@@ -39,11 +39,18 @@ export interface Ilanguage {
   name: string;
 }
 
+const getCurrentDate = () => {
+  const today = new Date();
+  const formatted = today.toLocaleDateString("uk-UA");
+  return formatted;
+};
+
 export default function Home() {
   const [countries, setCountries] = useState<Icountry[]>([]);
   const [languages, setLanguages] = useState<Ilanguage[]>([]);
   const [gaps, setGaps] = useState<Igap[]>([]);
   const [countTemplates, setCountTemplates] = useState<number>(1);
+  const [startDate, setStartDate] = useState(getCurrentDate());
 
   const [selectedCountries, setSelectedCountries] = useState<string[]>([]);
   const [selectedGaps, setSelectedGaps] = useState<number[]>([]);
@@ -98,6 +105,7 @@ export default function Home() {
       domain,
       serviceSector,
       countTemplates,
+      startDate,
     };
 
     try {
@@ -189,6 +197,16 @@ export default function Home() {
           margin="normal"
           type="number"
           inputProps={{ min: 0, step: 1 }}
+        />
+
+        <TextField
+          placeholder="01.12.2000"
+          label="Start date"
+          value={startDate}
+          onChange={(e) => setStartDate(e.target.value)}
+          fullWidth
+          margin="normal"
+          type="string"
         />
 
         {/* lang */}

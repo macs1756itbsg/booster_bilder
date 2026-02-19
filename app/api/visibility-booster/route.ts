@@ -14,6 +14,7 @@ export interface Ibody {
   domain: string;
   serviceSector: string;
   countTemplates: number;
+  startDate: string;
 }
 
 export interface Itemplate {
@@ -35,8 +36,15 @@ export async function POST(req: NextRequest) {
   try {
     const body: Ibody = await req.json();
 
-    const { countTemplates, countries, gap, domain, serviceSector, language } =
-      body;
+    const {
+      countTemplates,
+      countries,
+      gap,
+      domain,
+      serviceSector,
+      language,
+      startDate,
+    } = body;
 
     let templates: Itemplate[] = [];
 
@@ -50,7 +58,8 @@ export async function POST(req: NextRequest) {
       templates,
       countries,
       gap[0].value,
-      language[0].name
+      language[0].name,
+      startDate
     );
 
     const databaseDomain = await getDomain(domain);

@@ -6,11 +6,17 @@ export const reproductionTemplates = (
   templates: Itemplate[],
   selectedCountries: Icountry[],
   gap: string,
-  language: string
+  language: string,
+  startDateFromFrontend: string
 ): IextendedTemplates[] => {
   const newTemplates: IextendedTemplates[] = [];
 
-  let startDate = new Date();
+  function parseDateFromDDMMYYYY(value: string): Date {
+    const [day, month, year] = value.split(".").map(Number);
+    return new Date(year, month - 1, day);
+  }
+
+  let startDate = parseDateFromDDMMYYYY(startDateFromFrontend);
 
   for (const template of templates) {
     for (const country of selectedCountries) {
